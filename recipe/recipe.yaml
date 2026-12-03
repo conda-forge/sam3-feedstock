@@ -60,9 +60,12 @@ source:
     # Resize + Normalize Sequential rebuilt on every image predictor.
     # Scripting that Sequential alone emits ~29 warnings per predictor.
     - avoid_deprecated_torch_jit_script.patch
+    # Enable working on older GPUs
+    # https://github.com/facebookresearch/sam3/pull/524
+    - enable_older_gpus.patch
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script:
     - python -m pip install . -vv
